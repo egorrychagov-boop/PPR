@@ -90,5 +90,16 @@ namespace DNSRetailOrders.Data
         {
             return Db.ExecuteDataTable("SELECT CategoryId, CategoryName FROM Categories ORDER BY CategoryName");
         }
+
+        public static DataTable GetAvailableSizes(int productId)
+        {
+            const string sql = @"
+                SELECT pi.ProductItemId, s.SizeValue, pi.Quantity 
+                FROM ProductItems pi
+                JOIN Sizes s ON s.SizeId = pi.SizeId
+                WHERE pi.ProductId = @ProductId AND pi.Quantity > 0";
+
+            return Db.ExecuteDataTable(sql, new SqlParameter("@ProductId", productId));
+        }
     }
 }

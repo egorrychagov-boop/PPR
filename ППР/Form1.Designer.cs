@@ -80,7 +80,6 @@
             this.btnLogin.TabIndex = 3;
             this.btnLogin.Text = "Войти";
             this.btnLogin.UseVisualStyleBackColor = true;
-            this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
             // 
             // btnLogout
             // 
@@ -134,6 +133,7 @@
             this.dgvCatalog.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvCatalog.Size = new System.Drawing.Size(735, 343);
             this.dgvCatalog.TabIndex = 8;
+            this.dgvCatalog.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvCatalog_CellDoubleClick);
             // 
             // pbImage
             // 

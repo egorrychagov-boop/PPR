@@ -182,11 +182,7 @@ namespace ППР
             }
         }
 
-        private void btnLogin_Click(object sender, EventArgs e)
-        {
-
-        }
-
+    
         private void btnLogout_Click(object sender, EventArgs e)
         {
             Application.Restart(); // Самое простое для сброса сессии
@@ -200,13 +196,33 @@ namespace ППР
 
         private void btnCart_Click(object sender, EventArgs e)
         {
-            if (dgvCatalog.CurrentRow == null)
+            if (CartManager.Items.Count == 0)
             {
-                MessageBox.Show("Выберите товар для добавления в заказ.", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Корзина пуста. Добавьте товары из карточки товара.", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            ProductRow p = dgvCatalog.CurrentRow.Tag as ProductRow;
-            MessageBox.Show("Переход в карточку товара: " + p.ProductName, "В разработке", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            using (CartForm cart = new CartForm(_currentUser))
+            {
+                // Если заказ успешно оформлен (DialogResult.OK), обновляем каталог (списались остатки)
+                if (cart.ShowDialog() == DialogResult.OK)
+                {
+                    LoadCatalog();
+                }
+            }
+        }
+
+        private void dgvCatalog_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+            ProductRow p = dgvCatalog.Rows[e.RowIndex].Tag as ProductRow;
+            if (p == null) return;
+
+            // Открываем карточку товара
+            using (ProductForm pf = new ProductForm(p))
+            {
+                pf.ShowDialog();
+            }
         }
     }
 }
