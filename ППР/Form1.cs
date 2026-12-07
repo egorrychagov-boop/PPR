@@ -15,7 +15,7 @@ namespace ППР
 {
     public partial class Form1 : Form
     {
-        private readonly User _currentUser;
+        private User _currentUser;
         private List<ProductRow> _catalog;
 
         public Form1(User currentUser)
@@ -118,7 +118,8 @@ namespace ППР
 
             foreach (ProductRow p in _catalog)
             {
-                string qtyText = p.TotalQuantity > 5 ? "много" : "мало";
+                // Выводим точное количество товара вместо "много/мало"
+                string qtyText = p.TotalQuantity.ToString() + " шт.";
                 string priceText = p.PriceWithDiscount.ToString("F2");
 
                 if (p.HasDiscount)
@@ -129,7 +130,7 @@ namespace ППР
                 int rowIndex = dgvCatalog.Rows.Add(p.ProductId, p.ProductName, p.Manufacturer,
                                                    p.CategoryName, p.Composition, priceText, qtyText);
 
-                // П. 5.4.2 ТЗ: подсветка остатка <= 3
+                // П. 5.4.2 ТЗ: подсветка остатка <= 3 (это оставляем без изменений)
                 if (p.TotalQuantity <= 3)
                 {
                     dgvCatalog.Rows[rowIndex].DefaultCellStyle.BackColor = Color.FromArgb(255, 128, 128);
@@ -156,29 +157,44 @@ namespace ППР
             LoadCatalog();
 
         }
-        private void dgvCatalog_SelectionChanged(object sender, EventArgs e)
+        private void dgvCatalog_SelectionChanged(object sender, DataGridViewCellEventArgs e)
         {
-            if (dgvCatalog.CurrentRow == null) return;
-            ProductRow p = dgvCatalog.CurrentRow.Tag as ProductRow;
-            if (p == null) return;
+            if (e.RowIndex < 0) return;
 
-            if (p.ImageData != null && p.ImageData.Length > 0)
+            // По ТЗ (п. 3.2.3) только авторизованные могут добавлять в заказ
+            if (_currentUser == null)
             {
+                MessageBox.Show("Для оформления заказа необходимо авторизоваться.", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            ProductRow p = dgvCatalog.Rows[e.RowIndex].Tag as ProductRow;
+            if (p == null) return;
+            else
+            {
+                // Заглушка (если нет картинки в БД)
                 try
                 {
-                    using (MemoryStream ms = new MemoryStream(p.ImageData))
-                    {
-                        pbImage.Image = Image.FromStream(ms);
-                    }
+                    // Если вы добавили картинку в ресурсы:
+                    // pbImage.Image = Properties.Resources.placeholder; 
+
+                    // Если читаете из файла рядом с exe:
+                    string path = System.IO.Path.Combine(Application.StartupPath, "placeholder.png");
+                    if (System.IO.File.Exists(path))
+                        pbImage.Image = System.Drawing.Image.FromFile(path);
+                    else
+                        pbImage.Image = null;
                 }
                 catch
                 {
-                    pbImage.Image = null; // Если картинка битая
+                    pbImage.Image = null;
                 }
             }
-            else
+
+
+            using (ProductForm pf = new ProductForm(p))
             {
-                pbImage.Image = null; // Заглушка (если нет картинки)
+                pf.ShowDialog();
             }
         }
 
@@ -191,7 +207,11 @@ namespace ППР
 
         private void btnOrders_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Открытие списка заказов (доступно менеджеру и админу).", "В разработке", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            using (OrdersListForm ordersForm = new OrdersListForm(_currentUser))
+            {
+                ordersForm.ShowDialog();
+                LoadCatalog();
+            }
         }
 
         private void btnCart_Click(object sender, EventArgs e)
@@ -222,6 +242,26 @@ namespace ППР
             using (ProductForm pf = new ProductForm(p))
             {
                 pf.ShowDialog();
+            }
+        }
+
+        private void btnLogin_Click(object sender, EventArgs e)
+        {
+            using (Login loginForm = new Login())
+            {
+                // Если пользователь успешно вошел
+                if (loginForm.ShowDialog() == DialogResult.OK)
+                {
+                    // Запоминаем нового пользователя
+                    _currentUser = loginForm.CurrentUser;
+
+                    // Создаем новую главную форму с новым пользователем
+                    Form1 newMainForm = new Form1(_currentUser);
+                    newMainForm.Show();
+
+                    // Закрываем текущую (гостевую) форму
+                    this.Hide();
+                }
             }
         }
     }

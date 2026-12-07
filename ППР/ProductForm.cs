@@ -14,7 +14,7 @@ namespace ППР
     public partial class ProductForm : Form
     {
         private ProductRow _product;
-
+        
         public ProductForm(ProductRow product)
         {
             InitializeComponent();
@@ -22,7 +22,7 @@ namespace ППР
 
             lblProductName.Text = _product.ProductName;
             lblPrice.Text = "Цена: " + _product.PriceWithDiscount.ToString("F2") + " руб.";
-
+            numQuantity.Minimum = 1;
             LoadSizes();
         }
 
@@ -49,19 +49,37 @@ namespace ППР
 
         private void btnAdd_Click(object sender, EventArgs e)
         {
+            // 1. Проверка на выбранный размер (защита от NullReferenceException)
+            if (cmbSize.SelectedValue == null)
+            {
+                MessageBox.Show("Пожалуйста, выберите размер товара.", "Ошибка ввода", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             int sizeId = (int)cmbSize.SelectedValue;
             int qty = (int)numQuantity.Value;
             string sizeName = cmbSize.Text;
             int maxQty = GetSelectedMaxQty(sizeId);
+
+            // 2. Проверка на превышение остатка
             if (qty > maxQty)
             {
-                MessageBox.Show($"На складе доступно только {maxQty} шт. этого размера.", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("На складе доступно только " + maxQty + " шт. этого размера.", "Ошибка ввода", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
+
             // Проверяем, есть ли уже такой товар в корзине
             CartItem existing = CartManager.Items.Find(x => x.ProductItemId == sizeId);
+
             if (existing != null)
             {
+                // 3. Проверка суммарного количества в корзине
+                if (existing.Quantity + qty > maxQty)
+                {
+                    MessageBox.Show("В корзине уже " + existing.Quantity + " шт. Добавить больше нельзя (на складе всего " + maxQty + " шт.).",
+                        "Ошибка ввода", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
                 existing.Quantity += qty;
             }
             else
@@ -72,10 +90,8 @@ namespace ППР
                 newItem.ProductName = _product.ProductName;
                 newItem.SizeValue = sizeName;
                 newItem.Quantity = qty;
-                newItem.UnitPrice = _product.PriceWithDiscount; // Берем цену СО СКИДКОЙ!
-
-                // Получаем остаток из таблицы размеров, чтобы не продать больше, чем есть
-                newItem.MaxAvailable = GetSelectedMaxQty(sizeId);
+                newItem.UnitPrice = _product.PriceWithDiscount;
+                newItem.MaxAvailable = maxQty;
 
                 CartManager.Items.Add(newItem);
             }
