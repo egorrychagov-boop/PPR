@@ -1,12 +1,6 @@
 ﻿using DNSRetailOrders.Data;
 using System;
-using System.Collections.Generic;
-using System.ComponentModel;
 using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using ППР.DNSRetailOrders.Models;
 
@@ -14,7 +8,7 @@ namespace ППР
 {
     public partial class OrdersListForm : Form
     {
-        private User _currentUser;
+        private readonly User _currentUser;
 
         public OrdersListForm(User user)
         {
@@ -44,12 +38,9 @@ namespace ППР
             {
                 DataTable dt = OrderRepository.GetOrders();
                 dgvOrders.Rows.Clear();
+
                 foreach (DataRow row in dt.Rows)
-                {
-                    dgvOrders.Rows.Add(row["OrderId"], row["OrderNumber"],
-                                       Convert.ToDateTime(row["OrderDate"]).ToString("dd.MM.yyyy"),
-                                       row["ClientName"]);
-                }
+                    dgvOrders.Rows.Add(row["OrderId"], row["OrderNumber"], Convert.ToDateTime(row["OrderDate"]).ToString("dd.MM.yyyy"), row["ClientName"]);
             }
             catch (Exception ex)
             {
@@ -57,7 +48,7 @@ namespace ППР
             }
         }
 
-        private void btnOpen_Click(object sender, EventArgs e)
+        private void BtnOpen_Click(object sender, EventArgs e)
         {
             if (dgvOrders.CurrentRow == null) return;
             int orderId = (int)dgvOrders.CurrentRow.Cells["OrderId"].Value;
@@ -65,21 +56,20 @@ namespace ППР
             using (OrderDetailsForm details = new OrderDetailsForm(orderId, _currentUser))
             {
                 details.ShowDialog();
-                LoadOrders(); // Обновляем список после закрытия карточки
+                LoadOrders(); 
             }
         }
 
-        private void btnDelete_Click(object sender, EventArgs e)
+        private void BtnDelete_Click(object sender, EventArgs e)
         {
-            if (dgvOrders.CurrentRow == null) return;
+            if (dgvOrders.CurrentRow == null) 
+                return;
 
             int orderId = (int)dgvOrders.CurrentRow.Cells["OrderId"].Value;
 
-            DialogResult res = MessageBox.Show("Вы уверены, что хотите удалить этот заказ? Остатки товаров будут возвращены на склад.",
-                "Подтверждение", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+            DialogResult res = MessageBox.Show("Вы уверены, что хотите удалить этот заказ? Остатки товаров будут возвращены на склад.", "Подтверждение", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
 
             if (res == DialogResult.Yes)
-            {
                 try
                 {
                     OrderRepository.DeleteOrder(orderId);
@@ -90,23 +80,18 @@ namespace ППР
                 {
                     MessageBox.Show("Ошибка удаления: " + ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
-            }
         }
 
-        private void btnRefresh_Click(object sender, EventArgs e)
+        private void BtnRefresh_Click(object sender, EventArgs e)
         {
             LoadOrders();
-
         }
 
         private void btnAddOrder_Click(object sender, EventArgs e)
         {
-            // Открываем главную форму каталога в режиме менеджера
             using (Form1 catalog = new Form1(_currentUser))
-            {
                 catalog.ShowDialog();
-            }
-            LoadOrders(); // Обновляем список после закрытия каталога
+            LoadOrders(); 
         }
     }
 }

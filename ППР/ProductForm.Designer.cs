@@ -77,13 +77,13 @@
             this.btnAdd.TabIndex = 4;
             this.btnAdd.Text = "Добавить заказ";
             this.btnAdd.UseVisualStyleBackColor = true;
-            this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
+            this.btnAdd.Click += new System.EventHandler(this.BtnAdd_Click);
             // 
             // ProductForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
+            this.ClientSize = new System.Drawing.Size(143, 150);
             this.Controls.Add(this.btnAdd);
             this.Controls.Add(this.numQuantity);
             this.Controls.Add(this.cmbSize);

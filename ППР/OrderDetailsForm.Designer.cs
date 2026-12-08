@@ -61,7 +61,7 @@
             this.btnDeleteItem.TabIndex = 2;
             this.btnDeleteItem.Text = "Удалить позицию";
             this.btnDeleteItem.UseVisualStyleBackColor = true;
-            this.btnDeleteItem.Click += new System.EventHandler(this.btnDeleteItem_Click);
+            this.btnDeleteItem.Click += new System.EventHandler(this.BtnDeleteItem_Click);
             // 
             // dtpOrderDate
             // 
@@ -78,7 +78,7 @@
             this.btnSaveDate.TabIndex = 4;
             this.btnSaveDate.Text = "Сохранить";
             this.btnSaveDate.UseVisualStyleBackColor = true;
-            this.btnSaveDate.Click += new System.EventHandler(this.btnSaveDate_Click);
+            this.btnSaveDate.Click += new System.EventHandler(this.BtnSaveDate_Click);
             // 
             // OrderDetailsForm
             // 

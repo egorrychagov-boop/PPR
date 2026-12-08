@@ -1,11 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Configuration;
+﻿using System.Configuration;
 using System.Data;
 using System.Data.SqlClient;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace ППР
 {
@@ -24,9 +19,7 @@ namespace ППР
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
                 if (parameters != null)
-                {
                     cmd.Parameters.AddRange(parameters);
-                }
                 conn.Open();
                 return cmd.ExecuteNonQuery();
             }
@@ -38,9 +31,8 @@ namespace ППР
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
                 if (parameters != null)
-                {
                     cmd.Parameters.AddRange(parameters);
-                }
+
                 using (SqlDataAdapter adapter = new SqlDataAdapter(cmd))
                 {
                     DataTable table = new DataTable();
@@ -56,9 +48,7 @@ namespace ППР
             using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
                 if (parameters != null)
-                {
                     cmd.Parameters.AddRange(parameters);
-                }
                 conn.Open();
                 return cmd.ExecuteScalar();
             }

@@ -40,13 +40,13 @@
             this.dgvCart.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvCart.Location = new System.Drawing.Point(13, 13);
             this.dgvCart.Name = "dgvCart";
-            this.dgvCart.Size = new System.Drawing.Size(775, 361);
+            this.dgvCart.Size = new System.Drawing.Size(775, 396);
             this.dgvCart.TabIndex = 0;
             // 
             // lblTotal
             // 
             this.lblTotal.AutoSize = true;
-            this.lblTotal.Location = new System.Drawing.Point(253, 385);
+            this.lblTotal.Location = new System.Drawing.Point(252, 420);
             this.lblTotal.Name = "lblTotal";
             this.lblTotal.Size = new System.Drawing.Size(35, 13);
             this.lblTotal.TabIndex = 1;
@@ -54,23 +54,23 @@
             // 
             // btnCheckout
             // 
-            this.btnCheckout.Location = new System.Drawing.Point(13, 380);
+            this.btnCheckout.Location = new System.Drawing.Point(12, 415);
             this.btnCheckout.Name = "btnCheckout";
             this.btnCheckout.Size = new System.Drawing.Size(114, 23);
             this.btnCheckout.TabIndex = 2;
             this.btnCheckout.Text = "Оформить заказ";
             this.btnCheckout.UseVisualStyleBackColor = true;
-            this.btnCheckout.Click += new System.EventHandler(this.btnCheckout_Click);
+            this.btnCheckout.Click += new System.EventHandler(this.BtnCheckout_Click);
             // 
             // btnRemove
             // 
-            this.btnRemove.Location = new System.Drawing.Point(133, 380);
+            this.btnRemove.Location = new System.Drawing.Point(132, 415);
             this.btnRemove.Name = "btnRemove";
             this.btnRemove.Size = new System.Drawing.Size(114, 23);
             this.btnRemove.TabIndex = 3;
             this.btnRemove.Text = "Удалить позицию";
             this.btnRemove.UseVisualStyleBackColor = true;
-            this.btnRemove.Click += new System.EventHandler(this.btnRemove_Click);
+            this.btnRemove.Click += new System.EventHandler(this.BtnRemove_Click);
             // 
             // CartForm
             // 

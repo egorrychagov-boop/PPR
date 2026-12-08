@@ -1,7 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using ППР.DNSRetailOrders.Models;
 
@@ -20,9 +17,7 @@ namespace ППР
             using (Login loginForm = new Login())
             {
                 if (loginForm.ShowDialog() != DialogResult.OK)
-                {
                     return;
-                }
                 currentUser = loginForm.CurrentUser;
             }
 

@@ -1,11 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using ППР.DNSRetailOrders.Models;
 
@@ -20,7 +13,7 @@ namespace ППР
             InitializeComponent();
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void Button1_Click(object sender, EventArgs e)
         {
             string login = textBox1.Text.Trim();
             if (string.IsNullOrEmpty(login))
@@ -48,7 +41,7 @@ namespace ППР
             }
         }
 
-        private void button2_Click(object sender, EventArgs e)
+        private void Button2_Click(object sender, EventArgs e)
         {
             CurrentUser = null;
             DialogResult = DialogResult.OK;
